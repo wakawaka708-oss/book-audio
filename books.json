@@ -70,5 +70,37 @@
     ],
     "minutes": 9,
     "chapters": 7
+  },
+  {
+    "id": "ashita-shinukamoyo",
+    "title": "あした死ぬかもよ？（場面別の要点解説）",
+    "aliases": [
+      "あしたしぬかもよ",
+      "ひすいこたろう"
+    ],
+    "minutes": 9,
+    "chapters": 7
+  },
+  {
+    "id": "okane-to-keizai",
+    "title": "誰も教えてくれないお金と経済のしくみ（場面別の要点解説）",
+    "aliases": [
+      "おかねとけいざい",
+      "だれもおしえてくれない",
+      "森永康平"
+    ],
+    "minutes": 10,
+    "chapters": 7
+  },
+  {
+    "id": "yabai-shinrigaku",
+    "title": "眠れなくなるほど面白い 図解 ヤバい心理学（場面別の要点解説）",
+    "aliases": [
+      "やばいしんりがく",
+      "ねむれなくなるほどおもしろい",
+      "神岡真司"
+    ],
+    "minutes": 10,
+    "chapters": 7
   }
 ]
