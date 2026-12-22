@@ -18,5 +18,57 @@
     ],
     "minutes": 14,
     "chapters": 8
+  },
+  {
+    "id": "chou-komyuryoku",
+    "title": "超コミュ力（場面別の要点解説）",
+    "aliases": [
+      "ちょうこみゅりょく",
+      "田村淳"
+    ],
+    "minutes": 8,
+    "chapters": 7
+  },
+  {
+    "id": "kouyatte-kangaeru",
+    "title": "こうやって、考える。（場面別の要点解説）",
+    "aliases": [
+      "こうやってかんがえる",
+      "外山滋比古"
+    ],
+    "minutes": 8,
+    "chapters": 7
+  },
+  {
+    "id": "nijikan-no-tensai",
+    "title": "いつも幸せな人は、2時間の使い方の天才（場面別の要点解説）",
+    "aliases": [
+      "いつもしあわせなひとは",
+      "にじかんのつかいかたのてんさい",
+      "今井孝"
+    ],
+    "minutes": 8,
+    "chapters": 7
+  },
+  {
+    "id": "adler-jisseikatsu",
+    "title": "アドラー心理学を実生活に取り入れてみた（場面別の要点解説）",
+    "aliases": [
+      "あどらーしんりがく",
+      "小泉健一"
+    ],
+    "minutes": 9,
+    "chapters": 7
+  },
+  {
+    "id": "sekai-no-zatsudan",
+    "title": "世界の一流は「雑談」で何を話しているのか（場面別の要点解説）",
+    "aliases": [
+      "せかいのいちりゅうは",
+      "ざつだん",
+      "ピョートル・フェリクス・グジバチ"
+    ],
+    "minutes": 9,
+    "chapters": 7
   }
 ]
