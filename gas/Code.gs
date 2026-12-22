@@ -23,6 +23,21 @@ function setup() {
   const url = p.getProperty('WEBAPP_URL');
   if (url && p.getProperty('LINE_TOKEN')) registerWebhook_(url + '?key=' + p.getProperty('WEBHOOK_KEY'));
   if (p.getProperty('PAGES_URL')) console.log('読み込めた書籍: ' + fetchJson_('books.json').map(b => b.title).join(' / '));
+  if (p.getProperty('LINE_TOKEN') && p.getProperty('PAGES_URL')) checkMessages_();
+}
+
+/** 送信はせず、返信の形式がLINEの仕様に合うかだけを確かめる */
+function checkMessages_() {
+  const books = fetchJson_('books.json'), dummy = 'x'.repeat(43);
+  const list = [['一覧', [listMessage_(books, '聴きたい本を選んでください')]]];
+  books.forEach(b => list.push([b.title, [bookMessage_(b.id, dummy)]], [b.title + ' 音声', talkAudio_(b.id, 1)]));
+  list.forEach(x => {
+    const r = UrlFetchApp.fetch('https://api.line.me/v2/bot/message/validate/reply', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { Authorization: 'Bearer ' + prop_('LINE_TOKEN') }, payload: JSON.stringify({ messages: x[1] })
+    });
+    console.log('形式チェック ' + x[0] + ': ' + (r.getResponseCode() === 200 ? 'OK' : r.getContentText()));
+  });
 }
 
 function registerWebhook_(endpoint) {
