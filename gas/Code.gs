@@ -57,7 +57,7 @@ function doPost(e) {
       savePos_(body);
     }
   } catch (err) { console.error(err.stack || err); }
-  return ContentService.createTextOutput('ok');
+  return HtmlService.createHtmlOutput('ok'); // ContentServiceだと302になり、LINEの接続テストが失敗する
 }
 
 /** 再生ページが、保存済みの再生位置を読むための窓口 */
