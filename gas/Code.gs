@@ -11,7 +11,7 @@
 const COLOR = '#B5281C';
 const LIST_WORDS = ['書籍', '書籍一覧', '本棚', '一覧'];
 
-/** 最初に1回、WEBAPP_URL を入れたあとにもう1回実行する */
+/** 設定を確認し、値がそろっていれば LINE に Webhook URL を登録する（合言葉はログに出さない） */
 function setup() {
   const p = PropertiesService.getScriptProperties();
   ['WEBHOOK_KEY', 'USER_SECRET'].forEach(k => {
@@ -21,8 +21,23 @@ function setup() {
     if (!p.getProperty(k)) console.log('未設定です: ' + k);
   });
   const url = p.getProperty('WEBAPP_URL');
-  if (url) console.log('LINEのWebhook URLに貼る値:\n' + url + '?key=' + p.getProperty('WEBHOOK_KEY'));
+  if (url && p.getProperty('LINE_TOKEN')) registerWebhook_(url + '?key=' + p.getProperty('WEBHOOK_KEY'));
   if (p.getProperty('PAGES_URL')) console.log('読み込めた書籍: ' + fetchJson_('books.json').map(b => b.title).join(' / '));
+}
+
+function registerWebhook_(endpoint) {
+  const call = (method, path, body) => {
+    const o = { method: method, contentType: 'application/json', muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + prop_('LINE_TOKEN') } };
+    if (body) o.payload = JSON.stringify(body);
+    const r = UrlFetchApp.fetch('https://api.line.me/v2/bot/' + path, o);
+    return { code: r.getResponseCode(), body: r.getContentText().split(prop_('WEBHOOK_KEY')).join('***') };
+  };
+  const put = call('put', 'channel/webhook/endpoint', { endpoint: endpoint });
+  console.log('Webhook登録: ' + put.code + (put.code === 200 ? '' : ' ' + put.body));
+  const get = call('get', 'channel/webhook/endpoint');
+  if (get.code === 200) console.log('Webhookの利用: ' + (JSON.parse(get.body).active ? 'オン' : 'オフ（LINE Developersでオンにしてください）'));
+  const test = call('post', 'channel/webhook/test', { endpoint: endpoint });
+  console.log('Webhook接続テスト: ' + test.code + ' ' + test.body);
 }
 
 function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k) || ''; }
